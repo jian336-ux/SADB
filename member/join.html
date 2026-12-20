@@ -1,340 +1,355 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>加入第二协议 - 申请流程</title>
-    <style>
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --bg-color: #f5f5f5;
-            --card-color: #ffffff;
-            --text-color: #333333;
-        }
-
-        body {
-            font-family: 'Microsoft YaHei', Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            color: var(--primary-color);
-            border-bottom: 2px solid var(--secondary-color);
-            padding-bottom: 10px;
-        }
-
-        .application-form {
-            background-color: var(--card-color);
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            padding: 30px;
-        }
-
-        .form-section {
-            margin-bottom: 25px;
-        }
-
-        .form-section h2 {
-            color: var(--primary-color);
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            border-left: 4px solid var(--secondary-color);
-            padding-left: 10px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-
-        input[type="text"],
-        textarea {
-            width: 100%;
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-family: inherit;
-            font-size: 1rem;
-        }
-
-        textarea {
-            min-height: 80px;
-            resize: vertical;
-        }
-
-        .checkbox-group {
-            margin-bottom: 10px;
-        }
-
-        .checkbox-group label {
-            display: inline-block;
-            margin-left: 5px;
-            font-weight: normal;
-        }
-
-        .rules {
-            background-color: #f8f9fa;
-            border-left: 4px solid var(--accent-color);
-            padding: 15px;
-            margin-bottom: 25px;
-        }
-
-        .rules p {
-            margin: 5px 0;
-        }
-
-        .submit-btn {
-            background-color: var(--secondary-color);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            font-size: 1rem;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-
-        .submit-btn:hover {
-            background-color: #2980b9;
-        }
-
-        .footer {
-            margin-top: 30px;
-            text-align: center;
-            font-style: italic;
-            color: #7f8c8d;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>加入第二协议 · 申请流程</title>
+<meta name="claude:search" content="A sci-fi imperial 3D application experience for joining the Second Protocol: a rotating golden armillary core above a circular platform with five pillars, one per stage. Visitors move through a five-stage form (identity, world, background, statement, oath), then seal and download or email the application. Dark gold and cyan style; also described as a game-like form built with Three.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--gold:#17305e;--gold2:#17305e;--bone:#17305e;--dim:#6b7a99;--cy:#17305e;--red:#17305e;--glass:rgba(255,255,255,.88);--line:rgba(23,48,94,.28);
+--serif:"Noto Serif SC","Songti SC","STSong",SimSun,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden}
+body{font-family:var(--serif);color:var(--bone)}
+[hidden]{display:none!important}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#vg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(255,255,255,.85))}
+#fl{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(23,48,94,.5),transparent 70%)}
+#fl.go{animation:fl 1.3s ease-out}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+#hud{position:fixed;inset:0;pointer-events:none}
+#hud>*{pointer-events:auto}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold)}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 24px 0;pointer-events:none}
+.brand{letter-spacing:.35em;font-size:15px;color:var(--gold2)}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.4em;color:var(--dim);margin-top:4px}
+#prog{display:flex;gap:14px;pointer-events:auto;margin-left:auto}
+.pip{width:13px;height:13px;transform:rotate(45deg);border:1px solid var(--gold);background:transparent;padding:0;cursor:default;transition:.4s}
+.pip.on{background:rgba(23,48,94,.18);cursor:pointer}
+.pip.cur{background:#fff;border-width:2px;box-shadow:0 0 0 3px rgba(23,48,94,.2)}
+.pip.ok{background:var(--cy);border-color:var(--cy)}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;transition:opacity .7s,visibility .7s}
+#title.out{opacity:0;visibility:hidden;pointer-events:none}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.5em;color:var(--gold);margin:0 0 18px;padding-left:.5em}
+h1{margin:0;font-size:clamp(46px,10vw,112px);font-weight:900;letter-spacing:.32em;padding-left:.32em;line-height:1.1;color:var(--gold)}
+.orn{display:flex;align-items:center;gap:14px;color:var(--gold);margin:22px 0 14px;font-size:10px}
+.orn i{display:block;width:clamp(50px,14vw,140px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{transform:scaleX(-1)}
+.tag{font-size:clamp(16px,2.4vw,22px);letter-spacing:.5em;padding-left:.5em;margin:0 0 40px;color:var(--bone)}
+.fine{font-size:12px;letter-spacing:.2em;color:var(--dim);margin:22px 0 0}
+.foot{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;color:var(--dim);line-height:2;pointer-events:none}
+.btn{font-family:var(--serif);position:relative;background:rgba(23,48,94,.04);color:var(--gold2);border:1px solid var(--gold);padding:15px 40px;font-size:16px;letter-spacing:.35em;cursor:pointer;transition:.3s}
+.btn:hover:not(:disabled){background:var(--gold);color:#fff;box-shadow:0 8px 24px rgba(23,48,94,.25)}
+.btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.btn.sm{padding:11px 20px;font-size:14px;letter-spacing:.2em}
+.btn.pri{background:rgba(23,48,94,.1)}
+.panel{position:absolute;right:clamp(16px,4vw,56px);top:0;bottom:0;margin:auto 0;height:fit-content;max-height:calc(100% - 120px);width:min(440px,calc(100vw - 32px));display:flex;flex-direction:column;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 40px rgba(23,48,94,.12)}
+.panel::before,.panel::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--gold);pointer-events:none}
+.panel::before{top:-5px;left:-5px;border-right:0;border-bottom:0}
+.panel::after{bottom:-5px;right:-5px;border-left:0;border-top:0}
+.ph{padding:22px 24px 12px;display:flex;gap:16px;align-items:center}
+.ph h2{margin:6px 0 0;font-size:26px;font-weight:600;letter-spacing:.3em;color:var(--gold2)}
+.pb{flex:1;min-height:0;overflow-y:auto;padding:8px 24px 6px;margin:0;animation:rise .5s ease both;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pf{display:flex;justify-content:space-between;gap:12px;padding:14px 24px 20px;border-top:1px solid var(--line)}
+.fld{margin:0 0 18px}
+.l{display:block;font-size:12px;letter-spacing:.16em;color:var(--gold);margin-bottom:7px}
+.rq{color:var(--red);font-style:normal;font-size:8px;margin-left:6px;vertical-align:middle}
+input[type=text],input[type=number],select,textarea{width:100%;background:rgba(23,48,94,.04);border:0;border-bottom:1px solid var(--line);color:var(--bone);padding:10px 8px;font:16px var(--serif);border-radius:0;outline:0;transition:.25s}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--cy);background:rgba(23,48,94,.07)}
+::placeholder{color:#9aa6bf}
+select option{background:#fff}
+textarea{resize:none;line-height:1.7}
+.cnt{text-align:right;font:11px var(--mono);color:var(--dim);margin-top:4px}
+.dx{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:block;padding:7px 18px;border:1px solid var(--line);font-size:15px;cursor:pointer;transition:.25s}
+.chip input:checked+span{background:var(--gold);color:#fff;border-color:var(--gold)}
+.chip input:focus-visible+span{outline:2px solid var(--cy)}
+.ck{display:flex;gap:16px;align-items:flex-start;margin:6px 0 22px;font-size:15px;line-height:1.7;cursor:pointer}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:16px;height:16px;margin:7px 4px 0;border:1px solid var(--gold);transform:rotate(45deg);transition:.25s;cursor:pointer}
+.ck input:checked{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.ck input:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.seal{flex:none;width:66px;height:66px;border-radius:50%;border:2px solid var(--red);outline:1px solid var(--red);outline-offset:3px;color:var(--red);display:grid;place-items:center;font-size:34px;font-weight:900;animation:stamp .7s cubic-bezier(.2,.9,.3,1) both .3s}
+@keyframes stamp{0%{transform:scale(2.6) rotate(-20deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+#pre{font:12px/1.8 var(--mono);color:var(--bone);white-space:pre-wrap;max-height:34vh}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding:14px 24px;border-top:1px solid var(--line)}
+.fine2{margin:0;padding:0 24px 20px;font-size:12px;line-height:1.9;letter-spacing:.1em;color:var(--dim)}
+#stat{position:absolute;left:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);font:10px/1.9 var(--mono);letter-spacing:.2em;color:var(--dim);pointer-events:none}
+#stat b{color:var(--cy);font-weight:400}
+#toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);background:var(--glass);border:1px solid var(--gold);padding:10px 20px;font-size:14px;letter-spacing:.1em;max-width:90vw;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
+#toast.on{opacity:1}
+@media(max-width:860px){
+ .panel{right:0;left:0;top:auto;bottom:0;margin:0;width:auto;max-height:62%;padding-bottom:env(safe-area-inset-bottom,0px)}
+ .panel::before,.panel::after{display:none}
+ .ph{padding:16px 18px 8px}.ph h2{font-size:21px}.pb{padding:6px 18px}.pf,.acts{padding:12px 18px}.fine2{padding:0 18px 14px}
+ #stat{display:none}.top{padding-left:16px;padding-right:16px}.brand small{display:none}
+ .foot{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.pb,.seal{animation:none}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>加入第二协议 - 申请流程</h1>
-            <p>探索 · 合作 · 共进 - 多元宇宙文明协作规范</p>
-        </div>
+<canvas id="cv"></canvas><div id="vg"></div><div id="fl"></div>
+<div id="hud">
+ <header class="top">
+  
+  <nav id="prog" hidden aria-label="申请进度"></nav>
+ </header>
 
-        <div class="application-form">
-            <div class="rules">
-                <h2>协议原则</h2>
-                <p>我们是由诸天万界旅者组成的平等联盟，以「探索、合作、共进」为核心理念。成员间无等级压迫，但需共同遵守以下原则：</p>
-                <p>1. 禁止蓄意伤害协议成员及无辜者（违者由一档成员审判）</p>
-                <p>2. 禁止利用协议网络进行资源掠夺或世界破坏</p>
-                <p>3. 共享非机密探索情报（需标注保密等级）</p>
-                <p>4. 响应同级或上级成员的合理求助（SOS信号优先响应）</p>
-                <p>※ 完整法律详见《第二协议宪章》</p>
-            </div>
+ <section id="title">
+  <p class="eyebrow">多元宇宙文明协作规范</p>
+  <h1>第二协议</h1>
+  <div class="orn"><i></i>◆<i></i></div>
+  <p class="tag">探索 · 合作 · 共进</p>
+  <button class="btn" id="go">提交入籍申请</button>
+  <p class="fine">加入第二协议 · 申请流程 · 共五道关卡</p>
+  <div class="foot">多元宇宙的旅途上，愿与你同行。<br>第二协议 · 数据库中枢认证</div>
+ </section>
 
-            <form id="applicationForm">
-                <div class="form-section">
-                    <h2>基础信息</h2>
-                    
-                    <div class="form-group">
-                        <label for="name">姓名/代号：</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>性别：</label>
-                        <div class="checkbox-group">
-                            <input type="radio" id="male" name="gender" value="男">
-                            <label for="male">男</label>
-                        </div>
-                        <div class="checkbox-group">
-                            <input type="radio" id="female" name="gender" value="女">
-                            <label for="female">女</label>
-                        </div>
-                        <div class="checkbox-group">
-                            <input type="radio" id="other" name="gender" value="其他">
-                            <label for="other">其他（注明）：</label>
-                            <input type="text" id="otherGender" name="otherGender" style="width: 200px; display: inline-block;">
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="originWorld">原生世界编号/名称：</label>
-                        <input type="text" id="originWorld" name="originWorld" required placeholder="例：DP-W-114514-β">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="currentWorld">当前常驻世界：</label>
-                        <input type="text" id="currentWorld" name="currentWorld" required>
-                    </div>
-                </div>
+ <aside id="panel" class="panel" hidden>
+  <div class="ph"><div><span id="chap" class="mono"></span><h2 id="st"></h2></div></div>
+  <form id="fm" class="pb" autocomplete="off"></form>
+  <div class="pf"><button type="button" class="btn sm" id="prev">返回</button><button type="button" class="btn sm pri" id="next"></button></div>
+ </aside>
 
-                <div class="form-section">
-                    <h2>能力备案</h2>
-                    
-                    <div class="form-group">
-                        <label>异能：</label>
-                        <div class="checkbox-group">
-                            <input type="radio" id="noAbility" name="ability" value="无" checked>
-                            <label for="noAbility">无</label>
-                        </div>
-                        <div class="checkbox-group">
-                            <input type="radio" id="hasAbility" name="ability" value="有">
-                            <label for="hasAbility">有（简述）：</label>
-                            <input type="text" id="abilityDesc" name="abilityDesc" style="width: 300px; display: inline-block;">
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>体质：</label>
-                        <div class="checkbox-group">
-                            <input type="radio" id="normalPhysique" name="physique" value="普通" checked>
-                            <label for="normalPhysique">普通</label>
-                        </div>
-                        <div class="checkbox-group">
-                            <input type="radio" id="enhancedPhysique" name="physique" value="强化">
-                            <label for="enhancedPhysique">强化（类型）：</label>
-                            <input type="text" id="physiqueType" name="physiqueType" style="width: 200px; display: inline-block;">
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="specialSkills">特殊技艺（如魔法、科技等）：</label>
-                        <input type="text" id="specialSkills" name="specialSkills">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="purpose">加入目的（限50字）：</label>
-                        <textarea id="purpose" name="purpose" maxlength="50" required></textarea>
-                    </div>
-                </div>
+ <aside id="done" class="panel" hidden>
+  <div class="ph"><div class="seal">协</div><div><span class="mono">申请书已封印</span><h2 style="font-size:20px">等待中枢审核</h2></div></div>
+  <pre id="pre" class="pb"></pre>
+  <div class="acts">
+   <button class="btn sm pri" id="dl">下载申请书</button>
+   <button class="btn sm" id="em">通过邮件发送</button>
+   <button class="btn sm" id="cp">复制</button>
+   <button class="btn sm" id="bk">返回修改</button>
+  </div>
+  <p class="fine2">提交后3个工作日内将通过数据库节点反馈审核结果<br>紧急联系请前往最近据点呼叫「DPA-Admin-Proxy」<br>本申请最终解释权归第二协议所有</p>
+ </aside>
 
-                <div class="form-section">
-                    <h2>协议确认</h2>
-                    
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="agreeLaw" name="agreeLaw" required>
-                        <label for="agreeLaw">我承诺遵守协议法律，接受秩序维护者裁决</label>
-                    </div>
-                    
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="understandPromotion" name="understandPromotion" required>
-                        <label for="understandPromotion">我理解三档成员需通过贡献（情报/任务）晋升</label>
-                    </div>
-                    
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="authorizeVerify" name="authorizeVerify" required>
-                        <label for="authorizeVerify">我授权数据库在必要时验证我的基础信息</label>
-                    </div>
-                </div>
+ <div id="stat"></div>
+ <div id="toast" role="status"></div>
+</div>
 
-                <div class="form-section">
-                    <button type="submit" class="submit-btn">提交申请</button>
-                </div>
-            </form>
-        </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ 数据与表单 ============ */
+const EMAIL = ''; // 在此填入接收申请书的邮箱地址
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const YN = (id, l, x) => ({id, l, k:'opt', o:['否','是'], x});
+const S = [
+ {c:'壹', t:'身份核验', s:'基础信息', f:[
+  {id:'name', l:'姓名/代号', k:'text', r:1},
+  {id:'gender', l:'性别', k:'opt', o:['男','女','其他'], x:'请注明'},
+  {id:'age', l:'年龄', k:'number', r:1},
+  {id:'race', l:'种族', k:'text', r:1},
+  {id:'height', l:'身高（cm）', k:'number', r:1},
+  {id:'weight', l:'体重（kg）', k:'number', r:1},
+  {id:'language', l:'使用语言', k:'sel', o:['人类语','艾嘉多尔语','雅哥布达雅语','其他'], x:'请注明其他语言'}]},
+ {c:'贰', t:'世界坐标', s:'世界信息', f:[
+  {id:'originWorld', l:'原生世界编号', k:'text', r:1, p:'例：DP-W-114514-β'},
+  {id:'currentWorld', l:'常驻世界编号', k:'text', r:1}]},
+ {c:'叁', t:'背景审查', s:'背景信息', f:[
+  {id:'previousOccupation', l:'前职业', k:'text', r:1},
+  YN('ability','是否拥有异能','描述'),
+  YN('guarantor','是否有保证人','姓名/代号'),
+  YN('education','是否受过教育','描述'),
+  YN('criminalRecord','是否有过通缉案底','描述'),
+  YN('enhancedPhysique','体质是否经过强化','类型'),
+  {id:'specialSkills', l:'特殊技艺', k:'text', r:1},
+  {id:'clerkWork', l:'是否从事文员工作', k:'opt', o:['否','是','不确定']},
+  YN('residence','是否有居住地','地址'),
+  YN('contact','是否有联系方式','通讯号码')]},
+ {c:'肆', t:'入籍陈述', s:'加入理由', f:[
+  {id:'reason', l:'请说明加入理由（限100字）', k:'area', r:1}]},
+ {c:'伍', t:'协议誓约', s:'协议确认', f:[
+  {id:'agreeLaw', l:'我承诺遵守协议法律，接受秩序维护者裁决', k:'chk'},
+  {id:'understandPromotion', l:'我理解三档成员需通过贡献（情报/任务）晋升', k:'chk'},
+  {id:'authorizeVerify', l:'我授权数据库在必要时验证我的基础信息', k:'chk'}]}
+];
+const D = {};
+S.forEach(s => s.f.forEach(f => { D[f.id] = f.k==='chk' ? false : (f.o ? f.o[0] : ''); if (f.x) D[f.id+'_x'] = ''; }));
+const hasX = f => f.x && D[f.id] === f.o[f.o.length-1];
 
-        <div class="footer">
-            <p>提交后3个工作日内将通过数据库节点反馈审核结果</p>
-            <p>紧急联系请前往最近据点呼叫「DPA-Admin-Proxy」</p>
-            <p>本申请最终解释权归第二协议所有</p>
-            <p>------ 多元宇宙的旅途上，愿与你同行。</p>
-            <p>第二协议 · 数据库中枢认证</p>
-        </div>
-    </div>
+let st = 0, maxR = 0, mode = 'title'; // title | play | sealed
 
-    <script>
-        document.getElementById('applicationForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // 收集表单数据
-            const formData = {
-                name: document.getElementById('name').value || '无',
-                gender: document.querySelector('input[name="gender"]:checked').value === '其他' 
-                    ? '其他：' + (document.getElementById('otherGender').value || '无') 
-                    : document.querySelector('input[name="gender"]:checked').value,
-                originWorld: document.getElementById('originWorld').value || '无',
-                currentWorld: document.getElementById('currentWorld').value || '无',
-                ability: document.querySelector('input[name="ability"]:checked').value === '有'
-                    ? '有：' + (document.getElementById('abilityDesc').value || '无描述')
-                    : document.querySelector('input[name="ability"]:checked').value,
-                physique: document.querySelector('input[name="physique"]:checked').value === '强化'
-                    ? '强化：' + (document.getElementById('physiqueType').value || '无类型')
-                    : document.querySelector('input[name="physique"]:checked').value,
-                specialSkills: document.getElementById('specialSkills').value || '无',
-                purpose: document.getElementById('purpose').value || '无',
-                agreeLaw: document.getElementById('agreeLaw').checked ? 'yes' : 'no',
-                understandPromotion: document.getElementById('understandPromotion').checked ? 'yes' : 'no',
-                authorizeVerify: document.getElementById('authorizeVerify').checked ? 'yes' : 'no',
-                timestamp: new Date().toISOString()
-            };
-            
-            // 生成TXT文件内容
-            let txtContent = `第二协议加入申请\n`;
-            txtContent += `生成时间: ${new Date().toLocaleString()}\n\n`;
-            txtContent += `姓名/代号: ${formData.name}\n`;
-            txtContent += `性别: ${formData.gender}\n`;
-            txtContent += `原生世界编号/名称: ${formData.originWorld}\n`;
-            txtContent += `当前常驻世界: ${formData.currentWorld}\n`;
-            txtContent += `异能: ${formData.ability}\n`;
-            txtContent += `体质: ${formData.physique}\n`;
-            txtContent += `特殊技艺: ${formData.specialSkills}\n`;
-            txtContent += `加入目的: ${formData.purpose}\n`;
-            txtContent += `同意遵守协议法律: ${formData.agreeLaw}\n`;
-            txtContent += `理解晋升机制: ${formData.understandPromotion}\n`;
-            txtContent += `授权信息验证: ${formData.authorizeVerify}\n`;
-            
-            // 创建下载链接
-            const blob = new Blob([txtContent], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `第二协议申请_${formData.name}_${new Date().toISOString().split('T')[0]}.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            
-            alert('申请已生成，请下载并提交至最近协议据点。审核结果将在3个工作日内通知。');
-        });
+function fh(f){
+  const v = D[f.id], rq = f.r ? '<i class="rq">◆</i>' : '';
+  if (f.k==='chk') return `<label class="ck"><input type="checkbox" name="${f.id}"${v?' checked':''}><span>${f.l}</span></label>`;
+  let c = '';
+  if (f.k==='text' || f.k==='number') c = `<input id="${f.id}" name="${f.id}" type="${f.k}" value="${esc(v)}"${f.p?` placeholder="${esc(f.p)}"`:''}${f.k==='number'?' min="1" max="999" inputmode="numeric"':''}>`;
+  else if (f.k==='area') c = `<textarea id="${f.id}" name="${f.id}" maxlength="100" rows="5">${esc(v)}</textarea><div class="cnt" id="cnt">${v.length}/100</div>`;
+  else if (f.k==='sel') c = `<select id="${f.id}" name="${f.id}">${f.o.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`;
+  else c = `<div class="chips" role="radiogroup" aria-label="${f.l}">${f.o.map(o=>`<label class="chip"><input type="radio" name="${f.id}" value="${o}"${o===v?' checked':''}><span>${o}</span></label>`).join('')}</div>`;
+  if (f.x) c += `<input class="dx" type="text" name="${f.id}_x" placeholder="${f.x}" value="${esc(D[f.id+'_x'])}"${hasX(f)?'':' hidden'}>`;
+  const lab = (f.k==='opt') ? `<div class="l">${f.l}${rq}</div>` : `<label class="l" for="${f.id}">${f.l}${rq}</label>`;
+  return `<div class="fld">${lab}${c}</div>`;
+}
+function valid(i){
+  return S[i].f.every(f => f.k==='chk' ? D[f.id] : f.k==='number' ? (+D[f.id]>=1 && +D[f.id]<=999) : !f.r || String(D[f.id]).trim()!=='');
+}
+const fm = $('#fm'), next = $('#next'), prev = $('#prev'), panel = $('#panel');
+function chk(){ next.disabled = !valid(st); }
+function onIn(e){
+  const t = e.target, n = t.name; if (!n) return;
+  D[n] = t.type==='checkbox' ? t.checked : t.value;
+  const f = S[st].f.find(f => f.id===n);
+  if (f && f.x) fm.querySelector(`[name="${n}_x"]`).hidden = !hasX(f);
+  if (n==='reason') $('#cnt').textContent = t.value.length + '/100';
+  chk();
+}
+fm.addEventListener('input', onIn); fm.addEventListener('change', onIn);
+fm.addEventListener('submit', e => e.preventDefault());
 
-        // 动态显示/隐藏其他性别输入框
-        document.querySelectorAll('input[name="gender"]').forEach(radio => {
-            radio.addEventListener('change', function() {
-                document.getElementById('otherGender').style.display = 
-                    this.value === '其他' ? 'inline-block' : 'none';
-            });
-        });
+const prog = $('#prog');
+S.forEach((s,i) => { const b = document.createElement('button'); b.type='button'; b.className='pip'; b.setAttribute('aria-label','第'+s.c+'关 '+s.t); b.onclick = () => { if (mode==='play' && i<=maxR && i!==st) show(i); }; prog.appendChild(b); });
+function pips(){
+  [...prog.children].forEach((b,i) => { b.className = 'pip' + (i<=maxR?' on':'') + (mode==='sealed'||(mode==='play'&&i<st)?' ok':'') + (mode==='play'&&i===st?' cur':''); });
+  $('#stat').innerHTML = mode==='title' ? 'DPA // <b>待机</b>' : mode==='sealed' ? 'DPA // <b>已封印 5/5</b><br>数据库中枢 · 等待审核' : 'DPA // <b>审查中 '+(st+1)+'/5</b><br>'+S[st].s;
+}
+function show(i){
+  st = i; maxR = Math.max(maxR, i);
+  const s = S[i];
+  $('#chap').textContent = '第' + s.c + '关 · ' + s.s;
+  $('#st').textContent = s.t;
+  fm.innerHTML = s.f.map(fh).join('');
+  fm.style.animation = 'none'; void fm.offsetWidth; fm.style.animation = ''; fm.scrollTop = 0;
+  prev.style.visibility = i ? 'visible' : 'hidden';
+  next.textContent = i===4 ? '封印申请书' : '通过 · 下一关';
+  pips(); chk();
+}
+$('#go').onclick = () => { mode='play'; $('#title').classList.add('out'); prog.hidden=false; panel.hidden=false; show(0); };
+prev.onclick = () => show(st-1);
+next.onclick = () => { if (!valid(st)) return; st<4 ? show(st+1) : seal(); };
 
-        // 动态显示/隐藏异能描述输入框
-        document.querySelectorAll('input[name="ability"]').forEach(radio => {
-            radio.addEventListener('change', function() {
-                document.getElementById('abilityDesc').style.display = 
-                    this.value === '有' ? 'inline-block' : 'none';
-            });
-        });
+function text(){
+  const L = ['第二协议 · 加入申请书', '提交时间：' + new Date().toLocaleString('zh-CN'), ''];
+  S.forEach(s => { L.push('【'+s.s+'】'); s.f.forEach(f => { let v = D[f.id]; if (f.k==='chk') v = v ? '已确认' : '未确认'; else if (hasX(f)) v += '（' + D[f.id+'_x'] + '）'; L.push(f.l.replace('：','') + '：' + v); }); L.push(''); });
+  L.push('第二协议 · 数据库中枢认证'); return L.join('\n');
+}
+let waveT = 9, tt;
+function toast(m){ const e=$('#toast'); e.textContent=m; e.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove('on'),3200); }
+function seal(){
+  mode='sealed'; panel.hidden=true; $('#done').hidden=false; $('#pre').textContent=text();
+  const f=$('#fl'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); waveT=0; pips();
+}
+$('#bk').onclick = () => { $('#done').hidden=true; panel.hidden=false; mode='play'; show(4); };
+$('#cp').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject()).then(()=>toast('申请书已复制到剪贴板'), ()=>toast('复制受限，请手动选择文本')); };
+$('#dl').onclick = () => {
+  try { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+text()],{type:'text/plain;charset=utf-8'})); a.download='第二协议申请书_'+(D.name||'未命名')+'.txt'; document.body.appendChild(a); a.click(); a.remove(); toast('已生成申请书；若未开始下载，请使用「复制」'); } catch(e){ toast('下载受限，请使用「复制」'); }
+};
+$('#em').onclick = () => {
+  if (EMAIL) { location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('加入第二协议申请 - '+D.name)+'&body='+encodeURIComponent(text()); toast('正在唤起邮件客户端；若未打开，请复制申请书发送至 '+EMAIL); }
+  else { $('#cp').click(); toast('接收邮箱尚未配置，申请书已复制，请手动发送'); }
+};
+pips();
 
-        // 动态显示/隐藏体质类型输入框
-        document.querySelectorAll('input[name="physique"]').forEach(radio => {
-            radio.addEventListener('change', function() {
-                document.getElementById('physiqueType').style.display = 
-                    this.value === '强化' ? 'inline-block' : 'none';
-            });
-        });
-    </script>
+/* ============ Three.js 场景 ============ */
+(function(){
+ let R; try { R = new THREE.WebGLRenderer({canvas:$('#cv'), antialias:true}); } catch(e){ return; }
+ R.setPixelRatio(Math.min(devicePixelRatio, 2));
+ const sc = new THREE.Scene(); sc.background = new THREE.Color(0xffffff); sc.fog = new THREE.FogExp2(0xffffff, .018);
+ const cam = new THREE.PerspectiveCamera(52, 1, .1,400);
+ const GOLD=0x17305e, CY=0x17305e, PI=Math.PI;
+ const lm = (c,o=1) => new THREE.LineBasicMaterial({color:c, transparent:true, opacity:o});
+ const dark = () => new THREE.MeshBasicMaterial({color:0xffffff});
+ function gtex(){ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'), g=x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.25,'rgba(255,255,255,.35)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); }
+ const GT = gtex();
+ const glow = (c,s,o) => { const m=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:c,transparent:true,opacity:o,depthWrite:false})); m.scale.set(s,s,1); return m; };
+ const labels = [];
+ function label(t){ const c=document.createElement('canvas'); c.width=c.height=128; const tex=new THREE.CanvasTexture(c);
+  const draw=()=>{ const x=c.getContext('2d'); x.clearRect(0,0,128,128); x.font='900 84px "Noto Serif SC",serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#17305e'; x.fillText(t,64,70); tex.needsUpdate=true; };
+  draw(); labels.push(draw);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false})); s.scale.set(1.7,1.7,1); return s; }
+ if (document.fonts) document.fonts.ready.then(() => labels.forEach(d => d()));
+
+ const world = new THREE.Group(); sc.add(world);
+ // 星野
+ const sp = new Float32Array(2600*3);
+ for (let i=0;i<2600;i++){ const r=90+Math.random()*120, a=Math.random()*PI*2, b=Math.acos(2*Math.random()-1); sp.set([r*Math.sin(b)*Math.cos(a), r*Math.cos(b), r*Math.sin(b)*Math.sin(a)], i*3); }
+ const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp,3));
+ const stars = new THREE.Points(sg, new THREE.PointsMaterial({color:0x17305e,size:.5,sizeAttenuation:true,transparent:true,opacity:.3,fog:false}));
+ sc.add(stars);
+ // 地面：同心环、刻度、辐射线
+ [4.2,7,10,13].forEach((r,i) => { const m=new THREE.Mesh(new THREE.RingGeometry(r-.03,r+.03,128), new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.6-.1*i,side:THREE.DoubleSide})); m.rotation.x=-PI/2; world.add(m); });
+ const tp=[]; for (let k=0;k<120;k++){ const a=k/120*PI*2, r1=k%5?10.7:11.2; tp.push(Math.cos(a)*10.4,0,Math.sin(a)*10.4, Math.cos(a)*r1,0,Math.sin(a)*r1); }
+ const tg=new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(tp,3)); world.add(new THREE.LineSegments(tg, lm(GOLD,.5)));
+ const PA=[0,1,2,3,4].map(i => i*PI*2/5 - PI/2);
+ const sk=[]; PA.forEach(a => sk.push(Math.cos(a)*1.4,0,Math.sin(a)*1.4, Math.cos(a)*13,0,Math.sin(a)*13));
+ const skg=new THREE.BufferGeometry(); skg.setAttribute('position', new THREE.Float32BufferAttribute(sk,3)); world.add(new THREE.LineSegments(skg, lm(GOLD,.22)));
+ // 核心：数据库中枢
+ const core = new THREE.Group(); core.position.y=3.4; world.add(core);
+ const ico = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.15,1)), lm(CY,.9));
+ const oct = new THREE.Mesh(new THREE.OctahedronGeometry(.5), new THREE.MeshBasicMaterial({color:0x17305e}));
+ const cg = glow(CY,6.5,.22); core.add(ico, oct, cg);
+ const rings = [[3,.03,GOLD],[3.9,.04,GOLD],[4.8,.03,GOLD]].map(([r,w,c],i) => { const m=new THREE.Mesh(new THREE.TorusGeometry(r,w,8,200), new THREE.MeshBasicMaterial({color:c})); m.rotation.set(1.1+i*.5,i*.7,.3*i); core.add(m); return m; });
+ // 五根方尖碑，对应五关
+ const cG=new THREE.Color(0x9fb1d1), cC=new THREE.Color(0x17305e), cB=cC, cW=new THREE.Color(0xffffff);
+ const P = PA.map((a,i) => {
+  const g=new THREE.Group(); g.position.set(Math.cos(a)*8.5,0,Math.sin(a)*8.5); g.rotation.y=-a; world.add(g); const mats=[];
+  const mk=(geo,y,rot)=>{ const m=new THREE.Mesh(geo,dark()); m.position.y=y; if(rot) m.rotation.y=rot; const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo), lm(GOLD,.3)); e.position.copy(m.position); e.rotation.copy(m.rotation); g.add(m,e); mats.push(m.material); return e; };
+  const edges=[ mk(new THREE.BoxGeometry(.9,7.5,.9),3.75), mk(new THREE.BoxGeometry(1.7,.4,1.7),.2), mk(new THREE.BoxGeometry(1.2,.3,1.2),.55), mk(new THREE.ConeGeometry(.64,1,4),8.25,PI/4) ];
+  const gl=glow(GOLD,3.4,0); gl.position.y=9; const lb=label(['壹','贰','叁','肆','伍'][i]); lb.position.y=10.2;
+  const bm=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,45,6), new THREE.MeshBasicMaterial({color:CY,transparent:true,opacity:0,depthWrite:false})); bm.position.y=22;
+  g.add(gl,lb,bm); return {edges,gl,bm,mats};
+ });
+ // 漂浮棱晶
+ const sh=new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1)), shards=[];
+ for (let i=0;i<30;i++){ const m=new THREE.LineSegments(sh, lm(i%4?GOLD:CY,.35)), a=Math.random()*PI*2, r=15+Math.random()*18; m.position.set(Math.cos(a)*r,1+Math.random()*14,Math.sin(a)*r); const s=.25+Math.random()*.7; m.scale.set(s,s*1.6,s); m.userData={v:Math.random()*.6+.1,y:m.position.y,p:Math.random()*6}; sc.add(m); shards.push(m); }
+ // 封印冲击波
+ const wave=new THREE.Mesh(new THREE.RingGeometry(.92,1,96), new THREE.MeshBasicMaterial({color:0x17305e,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false})); wave.rotation.x=-PI/2; wave.position.y=.06; world.add(wave);
+
+ // 相机与交互
+ let cA=0, cR=28, cH=10, vx=0, vy=0, mx=0, my=0, px=0, py=0;
+ const cL=new THREE.Vector3(0,3.4,0), tL=new THREE.Vector3();
+ addEventListener('pointermove', e => { mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; });
+ function rs(){ const w=innerWidth,h=innerHeight; R.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+ addEventListener('resize', rs); rs();
+ let t=0, last=performance.now(), sealK=0;
+ function loop(now){
+  requestAnimationFrame(loop);
+  const dt=Math.min((now-last)/1000,.05); last=now; t+=dt;
+  const k=1-Math.exp(-dt*2.2), w=innerWidth, h=innerHeight, wide=w>860;
+  let ang, rad, hy; tL.set(0,3.4,0);
+  if (mode==='title'){ ang=t*.05; rad=28; hy=10; }
+  else if (mode==='play'){ const a=PA[st]; ang=a+.5; rad=15.5; hy=4.8; tL.set(Math.cos(a)*4.4,4.2,Math.sin(a)*4.4); }
+  else { ang=t*.07; rad=22; hy=8; }
+  let d=((ang-cA+PI*3)%(PI*2))-PI; cA+=d*k; cR+=(rad-cR)*k; cH+=(hy-cH)*k; cL.lerp(tL,k);
+  px+=(mx-px)*.05; py+=(my-py)*.05;
+  cam.position.set(Math.cos(cA)*cR+px*1.6, cH-py*1.2, Math.sin(cA)*cR);
+  cam.lookAt(cL);
+  const tvx = mode!=='title'&&wide ? w*.17 : 0, tvy = mode!=='title'&&!wide ? h*.2 : 0;
+  vx+=(tvx-vx)*k; vy+=(tvy-vy)*k;
+  if (vx>.5||vy>.5) cam.setViewOffset(w,h,vx,vy,w,h); else cam.clearViewOffset();
+  // 世界动画
+  const prog = mode==='sealed' ? 5 : mode==='play' ? st : 0;
+  sealK += ((mode==='sealed'?1:0)-sealK)*.03;
+  const sp = (.25+.12*prog)*(1-.7*sealK);
+  rings.forEach((r,i) => { r.rotation.x+=dt*sp*(.8+i*.3); r.rotation.y+=dt*sp*(1.1-i*.25); });
+  ico.rotation.y+=dt*.5; ico.rotation.x+=dt*.2; oct.rotation.y-=dt*.8;
+  const pu=1+.06*Math.sin(t*2.2)+(mode==='sealed'?.25*sealK:0);
+  cg.scale.set(6.5*pu*(1+.08*prog),6.5*pu*(1+.08*prog),1);
+  
+  stars.rotation.y=t*.004;
+  shards.forEach(m => { m.rotation.y+=dt*m.userData.v; m.rotation.x+=dt*m.userData.v*.4; m.position.y=m.userData.y+Math.sin(t*.5+m.userData.p)*.5; });
+  P.forEach((p,i) => {
+   const done = mode==='sealed' || (mode==='play' && i<st), cur = mode==='play' && i===st;
+   const tc = done?cC:cur?cB:cG, to = done?.85:cur?.95:.3;
+   p.edges.forEach(l => { l.material.color.lerp(tc,.06); l.material.opacity+=(to-l.material.opacity)*.06; });
+   p.gl.material.opacity+=((done?.3:cur?.22+.08*Math.sin(t*2.4):0)-p.gl.material.opacity)*.06;
+   p.gl.material.color.lerp(done?cC:cB,.06); p.mats.forEach(m => m.color.lerp(done?cC:cW,.06));
+   p.bm.material.opacity+=((done?.28:cur?.12:0)-p.bm.material.opacity)*.05;
+  });
+  if (waveT<1.8){ waveT+=dt; const s=1+waveT*16; wave.scale.set(s,s,1); wave.material.opacity=Math.max(0,1-waveT/1.8); } else wave.material.opacity=0;
+  R.render(sc,cam);
+ }
+ requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
