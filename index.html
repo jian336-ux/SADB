@@ -1,294 +1,408 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>第二协议数据库 - 多元宇宙知识库</title>
-    <style>
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --bg-color: #f5f5f5;
-            --card-color: #ffffff;
-            --text-color: #333333;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>第二协议数据库 - 多元宇宙知识库</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#fff;--ink:#0c1f45;--navy:#17305e;--blue:#2a56c6;--dim:#5d6e8f;--tint:#eef3fb;--line:rgba(23,48,94,.16);
+--serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.8;overflow-x:hidden}
+a{color:var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mono{font:500 12px var(--mono);letter-spacing:.25em;color:var(--blue)}
 
+/* 开场：覆盖 + 平移（保留原行为：2 秒后向左平移移出） */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;align-items:center;background:#000;overflow:hidden}
+.sp-img{position:relative;z-index:5;max-width:80%;max-height:70%;animation:spIn 1.2s .1s both}
+.sp-fb{position:relative;z-index:5;color:#fff;text-align:center;font-size:clamp(34px,8vw,72px);letter-spacing:.3em;padding-left:.3em}
+.sp-fb small{display:block;font:12px var(--mono);letter-spacing:.4em;color:#8fa4d4}
+.sp-meta{position:absolute;z-index:6;bottom:12%;left:50%;transform:translateX(-50%);width:min(320px,70vw);font:11px var(--mono);letter-spacing:.25em;color:#8fa4d4;text-align:center}
+.sp-meta i{display:block;height:1px;margin-top:12px;background:#8fa4d4;transform-origin:left;animation:fill 2s linear both}
+#veil{position:fixed;inset:0;z-index:9998;background:var(--navy)}
+.slide-out{animation:slideOut 1.3s cubic-bezier(.77,0,.18,1) forwards}
+#veil.slide-out{animation-delay:.16s}
+@keyframes slideOut{to{transform:translateX(-100%)}}
+@keyframes spIn{from{opacity:0;transform:scale(.92);filter:blur(8px)}}
+@keyframes fill{from{transform:scaleX(0)}}
+#wipe{position:fixed;inset:0;z-index:9990;background:var(--navy);transform:translateX(100%);transition:transform .6s cubic-bezier(.77,0,.18,1);display:grid;place-content:center;color:#cfe0ff;font:12px var(--mono);letter-spacing:.3em;pointer-events:none}
+#wipe.on{transform:none;pointer-events:all}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:60}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1.8s}
+.go #net{opacity:1}
+.hero,.ticker,main,footer{position:relative;z-index:1}
 
-        /* 全屏欢迎动画样式 */
-        #splash-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #000;
-            overflow: hidden;
-        }
-        
-        .splash-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: black;
-            background-size: cover;
-            background-position: center;
-        }
-        
-        .splash-gif {
-            position: relative;
-            z-index: 5;
-            max-width: 80%;
-            max-height: 80%;
-        }
-        
-        .slide-out {
-            animation: slideOut 1.5s forwards;
-        }
-        
-        @keyframes slideOut {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-100%);
-            }
-        }
+/* 英雄区 */
+.hero{padding:clamp(40px,10vh,100px) 0 44px}
+.logo{position:absolute;top:0;left:0;width:110px;height:110px;z-index:3}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+h1{font-size:clamp(38px,7vw,84px);letter-spacing:.14em;margin:.1em 0;font-weight:900;color:var(--navy);line-height:1.15}
+.sub{font-size:clamp(15px,2vw,19px);letter-spacing:.2em;margin:0 0 18px}
+.hello{font:500 clamp(13px,1.8vw,16px) var(--mono);min-height:1.8em;margin:0}
+.hello::after{content:"▌";color:var(--blue);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.qt{margin-top:24px;padding-left:16px;border-left:2px solid var(--navy);min-height:5.4em;color:var(--dim);font-size:15px;transition:opacity .6s,transform .6s}
+.qt.sw{opacity:0;transform:translateY(8px)}
+.qt cite{display:block;font:12px var(--mono);letter-spacing:.15em;margin-top:4px;font-style:normal}
+.gw{width:100%;max-width:440px;margin-left:auto;transform:translate(var(--gx,0),var(--gy,0));transition:transform .4s}
+.gate{width:100%;height:auto;overflow:visible;display:block}
+.gate *{transform-box:view-box;transform-origin:50% 50%}
+.g1{fill:none;stroke:var(--navy);stroke-width:4;stroke-dasharray:0 100;transform:rotate(-75.6deg)}
+.go .g1{animation:draw 2.2s .3s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes draw{to{stroke-dasharray:92 8}}
+.dm{fill:var(--blue);transform-origin:200px 24px;opacity:0}
+.go .dm{animation:pop .7s 2.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+.g2{fill:none;stroke:var(--navy);stroke-width:2;stroke-dasharray:1 9;animation:spin 90s linear infinite}
+.g3{fill:none;stroke:var(--navy);stroke-width:1;opacity:.35}
+.tri{fill:none;stroke:var(--navy);stroke-width:3;stroke-linejoin:round;animation:br 5s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.05)}}
+.nd{fill:var(--navy)}.nb{fill:var(--blue)}
+.core{fill:var(--blue);animation:pl 2s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.9);opacity:.4}}
+.ob{animation:spin 16s linear infinite reverse}.ob2{animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.js .h{opacity:0}
+.go .h{animation:rise 1s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(10px)}}
 
-        @media (max-width: 992px) {
-            .header img {
-                display: none !important;
-            }
-            
-            /* 平板设备响应式 */
-            .image-gallery {
-                flex-wrap: wrap;
-            }
-            
-            .image-card {
-                flex: 0 0 calc(50% - 10px);
-            }
-        }
-        
-        /* 图片画廊样式 */
-        .image-gallery {
-            display: flex;
-            justify-content: space-between;
-            margin: 30px 0;
-            gap: 20px;
-        }
+/* 通知条 */
+.ticker{border-block:1px solid var(--line);background:rgba(255,255,255,.75);backdrop-filter:blur(6px);overflow:hidden;white-space:nowrap;font-size:14px}
+.tk{display:inline-block;padding:9px 0;animation:mq 50s linear infinite}
+.ticker:hover .tk{animation-play-state:paused}
+.tk span{padding-right:90px}
+.tk b{color:#fff;background:var(--navy);padding:1px 8px;margin-right:10px;font-weight:400;letter-spacing:.15em}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-        .image-card {
-            flex: 1;
-            background: var(--card-color);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
+/* 导航 */
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .4s}
+.nav.sc{box-shadow:0 8px 30px rgba(23,48,94,.12)}
+.nav-links{list-style:none;margin:0 auto;padding:0 clamp(16px,4vw,40px);max-width:1180px;display:flex;gap:2px;position:relative;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links li:last-child{margin-left:auto}
+.nav-links a{display:block;padding:15px 16px;color:var(--ink);text-decoration:none;letter-spacing:.2em;white-space:nowrap;transition:color .3s}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a.highlight{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.nav-links a.highlight::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35),transparent 70%);transform:translateX(-120%);animation:shine 4s 3s infinite}
+@keyframes shine{40%,100%{transform:translateX(120%)}}
+.ind{position:absolute;left:0;bottom:0;height:3px;background:var(--blue);transition:transform .5s cubic-bezier(.7,0,.2,1),width .5s}
 
-        .image-card:hover {
-            transform: translateY(-5px);
-        }
+/* 内容 */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;padding:44px 0 10px}
+.card{position:relative;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border:1px solid var(--line);padding:26px clamp(18px,3vw,34px);margin-bottom:24px}
+.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--navy);transition:.4s;pointer-events:none}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.card:hover::before,.card:hover::after{width:30px;height:30px}
+h2{font-size:clamp(22px,3vw,28px);letter-spacing:.2em;margin:4px 0 6px;color:var(--navy)}
+.card p{margin:0 0 10px}
+.tl{position:relative;margin-top:24px;padding-left:30px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--navy);transform-origin:top;transform:scaleY(0);transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
+.tl.in::before{transform:none}
+.it{position:relative;margin-bottom:28px}
+.it::before{content:"";position:absolute;left:-30px;top:10px;width:11px;height:11px;transform:rotate(45deg);background:#fff;border:2px solid var(--navy);transition:.4s}
+.it:hover::before{background:var(--navy);transform:rotate(45deg) scale(1.3)}
+.it time{font:12px var(--mono);letter-spacing:.2em;color:var(--blue)}
+.it h3{margin:2px 0 6px;font-size:18px;letter-spacing:.08em}
+.it p,.it li{color:#33436a;font-size:15px}
+.it ul{margin:6px 0 0;padding-left:1.2em}
+.it a{font-weight:600;text-decoration:none;border-bottom:1px solid var(--blue);transition:.3s}.it a:hover{background:var(--navy);color:#fff}
+details{border-top:1px dashed var(--line);padding-top:14px}
+summary{cursor:pointer;font:12px var(--mono);letter-spacing:.2em;color:var(--blue);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ "}details[open] summary::before{content:"− "}
+details[open] .arch{animation:rise .7s both}
+.arch{margin-top:16px}
+.side{display:grid;align-content:start;align-self:start;position:sticky;top:70px}
+.side ul{list-style:none;margin:10px 0 0;padding:0}
+.side li a{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s,color .3s}
+.side li a::after{content:"→";transition:transform .3s}
+.side li a:hover{padding-left:8px;color:var(--blue)}.side li a:hover::after{transform:translateX(4px)}
+.st{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.st svg{width:56px;height:56px;flex:none}
+.st b{display:block;font-weight:600}.st small{color:var(--dim);font-size:13px}
+.rg{fill:none;stroke:var(--navy);stroke-width:1.5}
+.rd{fill:none;stroke:var(--navy);stroke-width:1;stroke-dasharray:2 4;animation:spin 20s linear infinite}
+.sv *{transform-box:view-box;transform-origin:50% 50%}
+.sv .orb{animation:spin 5s linear infinite}.dt{fill:var(--blue)}
+.clk{font:500 22px var(--mono);letter-spacing:.1em;color:var(--navy)}
 
-        .image-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            display: block;
-            background-color: #f0f0f0; /* 图片加载前的占位背景 */
-        }
+/* 影像：覆盖 + 平移 */
+.sec-h{margin:40px 0 18px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ic{background:#fff;border:1px solid var(--line);transition:transform .4s,box-shadow .4s;margin:0}
+.ic:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(23,48,94,.16)}
+.ph{position:relative;height:230px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--tint) 0 10px,#fff 10px 20px)}
+.ph img{position:absolute;left:-6%;top:-6%;width:112%;height:112%;object-fit:cover;display:block;transform:translate(var(--mx,0),var(--my,0)) scale(1.2);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.ic.in .ph img{transform:translate(var(--mx,0),var(--my,0)) scale(1)}
+.ic.in:hover .ph img{transform:translate(var(--mx,0),var(--my,0)) scale(1.08)}
+.ph::after{content:"";position:absolute;inset:0;background:var(--navy);transition:transform 1.1s cubic-bezier(.77,0,.18,1) var(--d,0s)}
+.ic.in .ph::after{transform:translateX(-101%)}
+.cap{padding:12px 14px;font-size:14px;text-align:center;background:var(--tint);transition:letter-spacing .4s,color .4s}
+.ic:hover .cap{letter-spacing:.1em;color:var(--navy)}
 
-        .image-caption {
-            padding: 12px;
-            text-align: center;
-            font-size: 14px;
-            color: var(--text-color);
-            background: rgba(44, 62, 80, 0.05);
-        }
+/* 接入通道 */
+.ql{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;padding-bottom:70px}
+.lc{position:relative;display:block;padding:26px 24px 30px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);overflow:hidden;isolation:isolate;transition:transform .4s,color .5s}
+.lc::before{content:"";position:absolute;inset:0;background:var(--navy);transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:-1}
+.lc:hover{transform:translateY(-6px);color:#fff}.lc:hover::before{transform:none}
+.lc h3{margin:0 0 6px;font-size:20px;letter-spacing:.1em}
+.lc p{margin:0 0 22px;color:var(--dim);font-size:14px;transition:color .5s}.lc:hover p{color:#b9c8ea}
+.lc span{font:12px var(--mono);letter-spacing:.25em;border-bottom:1px solid currentColor;padding-bottom:3px}
+.lc span::after{content:" →";display:inline-block;transition:transform .3s}.lc:hover span::after{transform:translateX(6px)}
+footer{background:var(--navy);color:#cfdcf5;text-align:center;padding:34px 16px calc(env(safe-area-inset-bottom,0px) + 34px);font-size:14px;letter-spacing:.1em}
+footer p{margin:4px 0}footer .mono{color:#8fa4d4}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);z-index:70;background:var(--navy);color:#fff;padding:9px 20px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none}
+#toast.on{opacity:1}
 
-        /* 手机设备响应式 */
-        @media (max-width: 576px) {
-            .image-gallery {
-                flex-direction: column;
-            }
-            
-            .image-card {
-                flex: 0 0 100%;
-                margin-bottom: 20px;
-            }
-            
-            .image-card:last-child {
-                margin-bottom: 0;
-            }
-        }
-
-
-
-
-    </style>
+/* 滚动显现（无 JS 时保持可见） */
+.js [data-r]{opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s;transition-delay:var(--d,0s)}
+.js [data-r].in{opacity:1;transform:none;filter:none}
+@media(max-width:992px){.logo{display:none}.hero-in{grid-template-columns:1fr}.gw{order:-1;max-width:260px;margin:0 auto}.gal{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.main{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:576px){.gal{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 
-    <!-- 全屏欢迎动画 -->
-    <div id="splash-screen">
-        <div class="splash-background"></div>
-        <img src="i1.jpg" class="splash-gif" alt="加载动画">
-    </div>
-    
+<!-- 全屏欢迎动画：图片覆盖 → 向左平移移出 -->
+<div id="splash">
+ <img src="i1.jpg" class="sp-img" alt="加载动画" onerror="this.style.display='none';document.querySelector('.sp-fb').hidden=false">
+ <div class="sp-fb" hidden>第二协议<small>THE SECOND PROTOCOL</small></div>
+ <div class="sp-meta">SADB // 正在建立信息子桥<i></i></div>
+</div>
+<div id="veil"></div>
+<div id="wipe">SADB // 正在建立信息子桥……</div>
+<div id="pg"></div>
+<canvas id="net"></canvas>
 
-    <!-- 标题区 -->
-    <div class="header">
-        <img src="icon.png" weight="150" height="150" style="position: absolute; top: 0px; left: 0px;">
-        <div class="container">
+<!-- 标题区 -->
+<header class="hero">
+ <img class="logo" src="icon.png" width="150" height="150" alt="第二协议" onerror="this.style.display='none'">
+ <div class="wrap hero-in">
+  <div>
+   <p class="mono h" style="--d:.1s">SECOND PROTOCOL // DATA MANAGEMENT CENTER</p>
+   <h1 id="h1" class="h" style="--d:.2s">第二协议数据库</h1>
+   <p class="sub h" style="--d:.35s">多元宇宙公共知识库 · 探索 · 合作 · 共进</p>
+   <p class="hello h" style="--d:.5s"><span id="ty"></span></p>
+   <blockquote class="qt h" id="qt" style="--d:.65s;margin-left:0;margin-right:0"></blockquote>
+  </div>
+  <div class="gw h" style="--d:.4s">
+   <svg class="gate" viewBox="0 0 400 400" aria-hidden="true">
+    <circle class="g1" cx="200" cy="200" r="176" pathLength="100"/>
+    <path class="dm" d="M200 10L209 24L200 38L191 24Z"/>
+    <circle class="g2" cx="200" cy="200" r="152"/>
+    <circle class="g3" cx="200" cy="200" r="134"/>
+    <path class="tri" d="M200 118L132 236H268Z"/>
+    <circle class="nb" cx="200" cy="118" r="8"/><circle class="nd" cx="132" cy="236" r="6"/><circle class="nd" cx="268" cy="236" r="6"/>
+    <circle class="core" cx="200" cy="197" r="4"/>
+    <g class="ob"><circle class="nb" cx="314" cy="200" r="4"/></g>
+    <g class="ob2"><circle class="nd" cx="200" cy="86" r="3"/></g>
+   </svg>
+  </div>
+ </div>
+</header>
 
-            <h1>第二协议数据库</h1>
-            <p style="font-size: 10px;">多元宇宙无穷无尽，但我们的征途才刚刚开始<br>——Admiministrator</p>
-            <p>多元宇宙公共知识库 · 探索 · 合作 · 共进</p>
-        </div>
-    </div>
-
-    <!-- 页眉留言 -->
-    <div class="header-message">
-        <div class="container">
-            <marquee>【紧急通知】所有Gamma级宇宙进入观察期，暂停非必要探索活动 | 下一轮宇宙评估将于15.NHC.289进行</marquee>
-        </div>
-    </div>
+<!-- 页眉留言 -->
+<div class="ticker"><div class="tk"><span><b>紧急通知</b>所有Gamma级宇宙进入观察期，暂停非必要探索活动 | 下一轮宇宙评估将于15.NHC.289进行</span><span><b>紧急通知</b>所有Gamma级宇宙进入观察期，暂停非必要探索活动 | 下一轮宇宙评估将于15.NHC.289进行</span></div></div>
 
 <!-- 导航栏 -->
-<div class="navbar">
-    <div class="container">
-        <ul class="nav-links">
-            <li><a href="#">首页</a></li>
-            <li><a href="tech/techlist.html">技术资料</a></li>
-            <li><a href="world/list.html">世界列表</a></li>
-            <li><a href="notice/notice.html">官方通告</a></li>
-            <li><a href="cct/cctfile.html">概念</a></li>
-            <li><a href="work/group.html">协议机构</a></li>
-            <li><a href="work/workm.html">协议制度</a></li>
-            <li><a href="law/law.html" class="highlight">协议宪章</a></li>
-        </ul>
+<nav class="nav" id="nav">
+ <ul class="nav-links">
+  <li><a href="#" data-home>首页</a></li>
+  <li><a href="tech/techlist.html">技术资料</a></li>
+  <li><a href="world/list.html">世界列表</a></li>
+  <li><a href="notice/notice.html">官方通告</a></li>
+  <li><a href="cct/cctfile.html">概念</a></li>
+  <li><a href="work/group.html">协议机构</a></li>
+  <li><a href="work/workm.html">协议制度</a></li>
+  <li><a href="law/law.html" class="highlight">协议宪章</a></li>
+  <i class="ind"></i>
+ </ul>
+</nav>
+
+<main class="wrap">
+ <div class="main">
+  <div>
+   <section class="card" data-r>
+    <span class="mono">ABOUT</span>
+    <h2 data-scr>数据库简介</h2>
+    <p>本数据库由第二协议联合议会和资源与技术管理机关直接管理——这里是第二文明互助协议数据查询库，为所有人提供便利和支持。</p>
+    <p>我们是第二协议，联合，探索，创造，我们的生存之道。</p>
+   </section>
+
+   <!-- 公告栏 -->
+   <section class="card announcement">
+    <span class="mono" data-r>ANNOUNCEMENTS</span>
+    <h2 data-r data-scr>最新公告</h2>
+    <div class="tl" data-r>
+     <article class="it" data-r>
+      <time>308.NU · 01.22</time>
+      <h3>“最终协议”修改议程已结束</h3>
+      <p>一月二十二日，联合议会常务委员会通过了《最终肃清协议有关文明事项的改进》案，该方法将于三日后试行。</p>
+      <ul><li>修改了满足最终肃清的最低要求</li><li>新增了对文明禁忌数据的抹杀要求</li><li>修改了“灭绝令”的章程</li><li>提高了肃清调度部队最大上限</li></ul>
+     </article>
+     <article class="it" data-r>
+      <time>308.NU · 02.07</time>
+      <h3>“卡罗巴-III”被发现</h3>
+      <p>部署在庄玖的信息子探针发现了未记录的虚空实体数据，科学家预测这是一个新的小型宇宙。该实体于二月七日被发现，发现者为龙人科学家Halvarlen desen（哈瓦伦·天南星）。</p>
+     </article>
+     <article class="it" data-r>
+      <time>308.NU · 考古</time>
+      <h3>古代音频录像出土</h3>
+      <p>第三考古大队在新地球发掘出了百万年前的音频数据。音频频谱分析显示高频人声特征，歌词体现直白情感表达，推测为当时青年群体情感宣泄载体。其意外持久性揭示了前人工智能时代信息传播的不可控性。<b><a href="https://b23.tv/9eDUqCG">点击播放</a></b></p>
+     </article>
+     <details data-r>
+      <summary>归档公告 · 289.NHC</summary>
+      <div class="arch">
+       <article class="it"><time>30.NHC.289</time><h3>关于KILLER系统升级的通知</h3><p>根据第289.NHC年度安全会议决议，KILLER-CORE将于30.NHC.289进行为期72小时的维护升级。期间所有清理协议将暂停执行，各据点请启动应急预案。升级内容：新增Ω级宇宙自动识别模块，优化伦理防火墙响应速度。</p><p class="mono">授权码：SECOND-AGREEMENT-KILLER-289</p></article>
+       <article class="it"><time>12.NHC.289</time><h3>新宇宙发现报告</h3><p>探索队于289.NHC.12在坐标X-772/Y-391发现新生宇宙（暂定编号N-114），初步评级为Π级。该宇宙表现出异常的玫瑰植被覆盖率（92%），生态组阮梵希已前往评估。</p></article>
+       <article class="it"><time>1.NHC.290</time><h3>起源战争纪念日</h3><p>290.NHC.1将举行第22届起源战争纪念仪式，所有据点降半旗，默哀137秒（对应战争持续年数）。Administrator将发表全频段广播讲话。</p></article>
+      </div>
+     </details>
     </div>
-</div>
+   </section>
+  </div>
 
-    <!-- 主要内容区 -->
-    <div class="container">
-        <div class="main-content">
-            <!-- 公告栏 -->
-            <div class="announcement">
-                <h2>最新公告</h2>
-                <div class="announcement-content">
-                    <h3>关于KILLER系统升级的通知</h3>
-                    <p>根据第289.NHC年度安全会议决议，KILLER-CORE将于30.NHC.289进行为期72小时的维护升级。期间所有清理协议将暂停执行，各据点请启动应急预案。</p>
-                    <p>升级内容：新增Ω级宇宙自动识别模块，优化伦理防火墙响应速度。</p>
-                    <p class="tebie1">授权码：SECOND-AGREEMENT-KILLER-289</p>
+  <!-- 侧边栏 -->
+  <aside class="side">
+   <div class="card" data-r>
+    <span class="mono">QUICK LINKS</span>
+    <h2 style="font-size:20px">快速导航</h2>
+    <ul>
+     <li><a href="work/rull.html">第二协议标准大全</a></li>
+     <li><a href="#">成员权限说明</a></li>
+     <li><a href="#">PDT使用手册</a></li>
+    </ul>
+   </div>
+   <div class="card" data-r>
+    <span class="mono">UNIVERSE STATUS</span>
+    <h2 style="font-size:20px">今日宇宙状态</h2>
+    <div id="sts"></div>
+   </div>
+   <div class="card" data-r>
+    <span class="mono">TIME SYSTEM</span>
+    <h2 style="font-size:20px">时间体系</h2>
+    <p class="clk" id="clk">NU 308</p>
+    <p style="font-size:14px;color:var(--dim)">采用新旧历纪年，为多元宇宙统一时间基准。</p>
+   </div>
+  </aside>
+ </div>
 
-                    <h3>新宇宙发现报告</h3>
-                    <p>探索队于289.NHC.12在坐标X-772/Y-391发现新生宇宙（暂定编号N-114），初步评级为Π级。该宇宙表现出异常的玫瑰植被覆盖率（92%），生态组阮梵希已前往评估。</p>
+ <!-- 三张并排图片区域 -->
+ <div class="sec-h" data-r><span class="mono">ARCHIVE IMAGES</span><h2 data-scr>影像档案</h2></div>
+ <div class="gal">
+  <figure class="ic" data-r><div class="ph"><img src="image3.jpeg" alt="战场中的自动修理机器人" onerror="this.style.display='none'"></div><figcaption class="cap">战场中的自动修理机器人</figcaption></figure>
+  <figure class="ic" data-r><div class="ph"><img src="image1.jpg" alt="技术设备" onerror="this.style.display='none'"></div><figcaption class="cap">想象中的远古时代工业区</figcaption></figure>
+  <figure class="ic" data-r><div class="ph"><img src="image2.jpeg" alt="协议会议" onerror="this.style.display='none'"></div><figcaption class="cap">泰坦工业集团建造的戴森球</figcaption></figure>
+ </div>
 
-                    <h3>起源战争纪念日</h3>
-                    <p>290.NHC.1将举行第22届起源战争纪念仪式，所有据点降半旗，默哀137秒（对应战争持续年数）。Administrator将发表全频段广播讲话。</p>
-                    <h3>古代音频录像出土</h3>
-                    <p>第三考古大队在新地球发掘出了百万年前的音频数据。音频频谱分析显示高频人声特征，歌词体现直白情感表达，推测为当时青年群体情感宣泄载体。其意外持久性揭示了前人工智能时代信息传播的不可控性。<b><a href=" https://b23.tv/9eDUqCG">点击播放</a></b></p>
-                </div>
-            </div>
+ <!-- 链接区块 -->
+ <div class="sec-h" data-r><span class="mono">ACCESS CHANNELS</span><h2 data-scr>接入通道</h2></div>
+ <div class="ql">
+  <a class="lc" href="member/jointest.html" data-r><h3>加入第二协议</h3><p>探索多元宇宙，成为我们的一员</p><span>立即申请</span></a>
+  <a class="lc" href="member/member.html" data-r><h3>查询个人信息</h3><p>访问您的成员档案与贡献记录</p><span>登录查询</span></a>
+  <a class="lc" href="sadbai/1.html" data-r><h3>连接SADBAI</h3><p>与数据库AI直接交互</p><span>申请接入</span></a>
+  <a class="lc" href="member/up.html" data-r><h3>上传至数据库</h3><p>贡献您的所见所闻，为数据库的发展添砖加瓦</p><span>上传资料</span></a>
+ </div>
+</main>
 
-            <!-- 侧边栏（可选） -->
-            <div class="sidebar">
-                <div class="sidebar-section">
-                    <h3>快速导航</h3>
-                    <ul>
-                        <li><a href="work/rull.html">第二协议标准大全</a></li>
-                        <li><a href="#">成员权限说明</a></li>
-                        <li><a href="#">PDT使用手册</a></li>
-                    </ul>
-                </div>
+<!-- 页脚 -->
+<footer>
+ <p>© 308.NU 第二协议数据库 | 由SADBAI提供技术支持</p>
+ <p>多元宇宙的旅途上，愿与你同行。</p>
+ <p class="mono">NODE KSS812 // 光辉</p>
+</footer>
+<div id="toast" role="status"></div>
 
-                <div class="sidebar-section">
-                    <h3>今日宇宙状态</h3>
-                    <p>Σ级宇宙：稳定</p>
-                    <p>Γ级宇宙：3个异常</p>
-                    <p>Ω级宇宙：新增1个</p>
-                </div>
-            </div>
-        </div>
-                <!-- 三张并排图片区域 - 使用在线占位图片确保显示 -->
-        <div class="image-gallery">
-            <div class="image-card">
-                <img src="image3.jpeg" alt="战场中的自动修理机器人">
-                <div class="image-caption">战场中的自动修理机器人</div>
-            </div>
-            <div class="image-card">
-                <img src="image1.jpg" alt="技术设备">
-                <div class="image-caption">想象中的远古时代工业区</div>
-            </div>
-            <div class="image-card">
-                <img src="image2.jpeg" alt="协议会议">
-                <div class="image-caption">泰坦工业集团建造的戴森球</div>
-            </div>
-        </div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,sl=ms=>new Promise(r=>setTimeout(r,ms)),R=Math.random;
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
 
-        <!-- 三块并排的链接区块 -->
-        <div class="quick-links">
-            <div class="link-card">
-                <h3>加入第二协议</h3>
-                <p>探索多元宇宙，成为我们的一员</p>
-                <a href="member/jointest.html">立即申请</a>
-            </div>
+/* 开场：2 秒后覆盖层向左平移 */
+const sp=$('#splash'),vl=$('#veil');
+setTimeout(()=>{sp.classList.add('slide-out');vl.classList.add('slide-out');
+ setTimeout(go,RM?0:650);
+ vl.addEventListener('animationend',()=>{sp.remove();vl.remove()},{once:true});
+ setTimeout(()=>{sp&&sp.remove();vl&&vl.remove()},3500)},RM?50:2000);
 
-            <div class="link-card">
-                <h3>查询个人信息</h3>
-                <p>访问您的成员档案与贡献记录</p>
-                <a href="member/member.html">登录查询</a>
-            </div>
+function scr(el,txt){const ch='ΞΔΛΣΩ01<>/\\▓░',n=txt.length,s=performance.now(),d=(300+n*60)*(RM?.01:1);
+ (function f(now){const p=Math.min(1,(now-s)/d),k=Math.floor(p*n);el.textContent=txt.slice(0,k)+[...txt.slice(k)].map(c=>R()<.3&&c!==' '?ch[R()*ch.length|0]:c).join('');if(p<1)requestAnimationFrame(f)})(s)}
+async function type(el,t){for(const c of t){el.textContent+=c;await sl(RM?1:55)}}
+const Q=[['文明的星火将在一代又一代生灵的努力下永存。','Administrator，442.OD'],['多元宇宙无穷无尽，但我们的征途才刚刚开始','Administrator'],['岁月成就文明，文明缔造时计，时计流淌岁月。','联合议会行星广场巨碑铭文']];
+function quote(i){const q=$('#qt');q.classList.add('sw');setTimeout(()=>{q.innerHTML=`<q>${Q[i][0]}</q><cite>—— ${Q[i][1]}</cite>`;q.classList.remove('sw')},i?600:0)}
+quote(0);let qi=0;setInterval(()=>quote(qi=(qi+1)%Q.length),6000);
+function go(){document.body.classList.add('go');scr($('#h1'),'第二协议数据库');type($('#ty'),'现在是新历308年（308.NU），欢迎登入，探索者。')}
 
-            <div class="link-card">
-                <h3>连接SADBAI</h3>
-                <p>与数据库AI直接交互</p>
-                <a href="sadbai/1.html">申请接入</a>
-            </div>
+/* 宇宙状态 */
+const dots=n=>[...Array(n)].map((_,i)=>{const a=i*6.283/n;return `<circle class="dt" cx="${28+24*Math.cos(a)}" cy="${28+24*Math.sin(a)}" r="3"/>`}).join('');
+$('#sts').innerHTML=[['Σ','Σ级宇宙','稳定',0],['Γ','Γ级宇宙','3个异常',3],['Π','Π级宇宙','新增1个 · N-114评估中',1]].map(([l,a,b,n])=>
+ `<div class="st"><svg class="sv" viewBox="0 0 56 56" aria-hidden="true"><circle class="rg" cx="28" cy="28" r="24"/><circle class="rd" cx="28" cy="28" r="19"/><text x="28" y="34" text-anchor="middle" font-size="17" fill="#17305e" font-family="serif">${l}</text><g class="orb">${dots(n)}</g></svg><div><b>${a}</b><small>${b}</small></div></div>`).join('');
+setInterval(()=>$('#clk').textContent='NU 308 · '+new Date().toLocaleTimeString('en-GB'),1000);
 
-            <div class="link-card">
-                <h3>上传至数据库</h3>
-                <p>贡献您的所见所闻，为数据库的发展添砖加瓦</p>
-                <a href="member/up.html">上传资料</a>
-        </div>
-    </div>
+/* 滚动显现 + 标题解码 */
+const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.style.setProperty('--d',(k++*.09)+'s');t.classList.add('in');io.unobserve(t);
+ t.querySelectorAll('[data-scr]').forEach(h=>{h.dataset.s=h.dataset.s||h.textContent;scr(h,h.dataset.s)});if(t.dataset.scr!==undefined){t.dataset.s=t.dataset.s||t.textContent;scr(t,t.dataset.s)}
+ setTimeout(()=>t.removeAttribute('data-r'),1900+k*90)})},{threshold:.12});
+$$('[data-r]').forEach(e=>io.observe(e));
 
-    <!-- 页脚 -->
-    <footer>
-        <div class="container">
-            <p>© 289.NHC 第二协议数据库 | 由SADBAI提供技术支持</p>
-        </div>
-    </footer>
+/* 导航指示条 + 进度条 */
+const ul=$('.nav-links'),ind=$('.ind'),links=$$('.nav-links a'),act=links[0];
+const mv=a=>{ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`};
+links.forEach(a=>{a.onmouseenter=a.onfocus=()=>mv(a)});ul.onmouseleave=()=>mv(act);addEventListener('resize',()=>mv(act));mv(act);
+addEventListener('scroll',()=>{$('#pg').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight||1)*100+'%';$('#nav').classList.toggle('sc',scrollY>200)},{passive:true});
 
-  <script>
-    // 使用DOMContentLoaded确保元素存在，但不等待所有资源加载
-    document.addEventListener('DOMContentLoaded', function() {
-        const splashScreen = document.getElementById('splash-screen');
-        
-        if (!splashScreen) return; // 安全判断
-        
-        // 固定2秒后执行动画
-        setTimeout(function() {
-            splashScreen.classList.add('slide-out');
-            
-            // 动画结束后移除元素
-            splashScreen.addEventListener('animationend', function() {
-                splashScreen.style.display = 'none';
-                
-                // 可选：移除事件监听器避免内存泄漏
-                splashScreen.removeEventListener('animationend', arguments.callee);
-            });
-        }, 2000);
-    });
+/* 链接：站内页面切换时用同款平移转场；“#”占位链接保持原有行为 */
+const wipe=$('#wipe');
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+ if(h==='#'){e.preventDefault();a.hasAttribute('data-home')?scrollTo({top:0,behavior:'smooth'}):toast('该页面尚未开放');return}
+ if(h[0]==='#'||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+ const u=new URL(a.href,location.href);if(u.origin!==location.origin||RM)return;
+ e.preventDefault();wipe.classList.add('on');setTimeout(()=>location.href=a.href,620)});
+addEventListener('pageshow',e=>{if(e.persisted)wipe.classList.remove('on')});
+
+/* 指针：英雄圆环视差、图片平移 */
+let mx=-999,my=-999;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const gw=$('.gw');gw.style.setProperty('--gx',(e.clientX/innerWidth-.5)*-18+'px');gw.style.setProperty('--gy',(e.clientY/innerHeight-.5)*-14+'px');
+ const c=e.target.closest&&e.target.closest('.ic');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*-24+'px');c.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*-16+'px')}});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.ic');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--mx','0px');c.style.setProperty('--my','0px')}});
+
+/* 背景：信息子桥坐标图（宇宙=点，桥=线，信息子沿桥传送；点位相对位置固定） */
+(function(){
+ const cv=$('#net'),g=cv.getContext('2d');let W,H,s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ const N=[],E=[],L=['KSS812 光辉','FN3S86 银河','FN8889 庄玖','FN4678 终末地','KM432 黎明','KSN3060T 节点','USS-8 前线','DLL8 新罗马'];
+ for(let r=0;r<6;r++)for(let c=0;c<8;c++)N.push({x:(c+.5+(rnd()-.5)*.7)/8,y:(r+.5+(rnd()-.5)*.7)/6,r:rnd()<.2?4:2.4,a:[]});
+ let li=0;N.forEach(n=>{if(n.r>3&&li<L.length)n.l=L[li++]});
+ const key=new Set(),d2=(a,b)=>((a.x-b.x)*1.6)**2+(a.y-b.y)**2;
+ const add=(i,j)=>{const k=i<j?i+'-'+j:j+'-'+i;if(i===j||key.has(k))return;key.add(k);E.push([i,j]);N[i].a.push(E.length-1);N[j].a.push(E.length-1)};
+ N.forEach((n,i)=>N.map((m,j)=>[d2(n,m),j]).sort((p,q)=>p[0]-q[0]).slice(1,3).forEach(([,j])=>add(i,j)));
+ for(let k=0;k<10;k++){const i=rnd()*N.length|0,j=rnd()*N.length|0;if(d2(N[i],N[j])<.35)add(i,j)}
+ const P=Array.from({length:16},()=>({}));
+ const seed=(p,n)=>{const a=N[n].a,e=a[R()*a.length|0];p.e=e;p.d=E[e][0]===n?1:-1;p.t=p.d>0?0:1;p.v=90+R()*90};
+ P.forEach(p=>{seed(p,R()*N.length|0);p.t=R()});
+ const xy=(i,oy)=>[N[i].x*W,(N[i].y*1.25-.05)*H+oy];
+ function rz(){const D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);if(RM)frame(performance.now())}
+ let last=performance.now(),pt=2,Pu=[];
+ function frame(now){if(!RM)requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;
+  const oy=-Math.min(scrollY*.05,H*.25);g.clearRect(0,0,W,H);
+  g.lineWidth=1;g.strokeStyle='rgba(23,48,94,.13)';g.beginPath();E.forEach(([i,j])=>{const a=xy(i,oy),b=xy(j,oy);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])});g.stroke();
+  N.forEach((n,i)=>{const [x,y]=xy(i,oy),d=Math.hypot(x-mx,y-my),h=d<150?1-d/150:0;g.fillStyle=`rgba(23,48,94,${.4+h*.5})`;g.beginPath();g.arc(x,y,n.r+h*2,0,6.283);g.fill();
+   if(n.l){g.strokeStyle=`rgba(42,86,198,${.25+h*.5})`;g.beginPath();g.arc(x,y,n.r+6+h*5,0,6.283);g.stroke();g.font='10px ui-monospace,monospace';g.fillText(n.l,x+12,y-10)}});
+  if(!RM)P.forEach(p=>{const [i,j]=E[p.e],a=xy(i,oy),b=xy(j,oy),len=Math.hypot(b[0]-a[0],b[1]-a[1])||1;p.t+=p.d*p.v*dt/len;
+   if(p.t>=1||p.t<=0){seed(p,p.d>0?j:i);return}
+   const tl=p.t-p.d*28/len,px=a[0]+(b[0]-a[0])*p.t,py=a[1]+(b[1]-a[1])*p.t,qx=a[0]+(b[0]-a[0])*tl,qy=a[1]+(b[1]-a[1])*tl;
+   const gr=g.createLinearGradient(qx,qy,px,py);gr.addColorStop(0,'rgba(42,86,198,0)');gr.addColorStop(1,'rgba(42,86,198,.95)');
+   g.strokeStyle=gr;g.lineWidth=2;g.beginPath();g.moveTo(qx,qy);g.lineTo(px,py);g.stroke();g.fillStyle='#2a56c6';g.beginPath();g.arc(px,py,2.4,0,6.283);g.fill()});
+  g.lineWidth=1;pt-=dt;
+  if(pt<0&&!RM){pt=2.5+R()*3;const b=N.map((n,i)=>n.l?i:-1).filter(i=>i>=0);Pu.push({i:b[R()*b.length|0],t:0})}
+  Pu=Pu.filter(p=>p.t<1);Pu.forEach(p=>{p.t+=dt*.4;const [x,y]=xy(p.i,oy);g.strokeStyle=`rgba(42,86,198,${.45*(1-p.t)})`;g.beginPath();g.arc(x,y,8+p.t*110,0,6.283);g.stroke()});
+ }
+ addEventListener('resize',rz);rz();if(!RM)requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
